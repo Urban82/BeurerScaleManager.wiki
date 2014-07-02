@@ -35,6 +35,6 @@ The data in the request are:
 * `0008` and `8`: wLength
 * `10000000 00000000`: data packet
 
-After this _control transfer_, the scale start to send all data with the _interrupt transfer_ in chunk of 8 bytes.
+After this _control transfer_, the scale start to send all data with the _interrupt transfer_ in chunk of 8 bytes for a total of 8192 bytes.
 
 ## Exchanged data
