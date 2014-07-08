@@ -38,3 +38,26 @@ The data in the request are:
 After this _control transfer_, the scale start to send all data with the _interrupt transfer_ in chunk of 8 bytes for a total of 8192 bytes.
 
 ## Exchanged data
+The data are composed by 10 blocks of 768 bytes and a last block of 512 bytes.
+
+Each of the 10 blocks are the data for the measurements of an user. The last extra block contains user informations (birth date, height, sex and degree of activity), the counter of the measurements, the date and the time of the scale and some other bytes not yet decoded.
+
+Each user block is composed by 6 block of 128 bytes that represents the 6 values for each measurement:
+* weight
+* % body fat
+* % water
+* % muscle
+* date
+* time
+
+The values are encoded in unsigned word (2 bytes) and represent the values multiplied by 10:
+* A value of `0x0368` for the weight represents a value of `87.2 Kg` (`0x0368` is `872` in decimal)
+* A value of `0x0240` for the percentage of water represents a value of `57.6 %` (`0x0240` id `576` in decimal)
+
+The date is encoded using 7 bits for the year (starting in 1920), 4 bits for the month and 5 bits for the day.
+* A value of `0xbcc7` represents the date `2014-06-07`
+* A value of `0xbcba` represents the date `2014-05-26`
+
+The time is encoded using upper byte for the hour and lower byte for the minutes.
+* A value of `0x1436` represents the time `20:54`
+* A value of `0x0805` represents the time `8:05`
