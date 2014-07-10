@@ -50,6 +50,8 @@ Each user block is composed by 6 block of 128 bytes that represents the 6 values
 * date
 * time
 
+After each list of measurements for a variable, there are a separator of 8 bytes with value `0`.
+
 The values are encoded in unsigned word (2 bytes) and represent the values multiplied by 10:
 * A value of `0x0368` for the weight represents a value of `87.2 Kg` (`0x0368` is `872` in decimal)
 * A value of `0x0240` for the percentage of water represents a value of `57.6 %` (`0x0240` id `576` in decimal)
@@ -61,3 +63,26 @@ The date is encoded using 7 bits for the year (starting in 1920), 4 bits for the
 The time is encoded using upper byte for the hour and lower byte for the minutes.
 * A value of `0x1436` represents the time `20:54`
 * A value of `0x0805` represents the time `8:05`
+
+So the 768 bytes of each user block are divided in 6 variable blocks of 128 bytes. This blocks are composed of 60 values (represented with 2 bytes each) and the 8 bytes separator.
+
+The extra block have a first part of 256 bytes with value `0xff`. Just after that block, there are 10 blocks of 8 bytes with user information:
+* ID (from the position on the scale) - 1 byte
+* Height - 1 byte
+* Birth date - 2 byte (encoded as the date of the measurements)
+* Gender - MSB of the 5° byte (`0` for male, `1` for female)
+* Degree of activity - lower part of the 5° byte (value from `0` to `4`)
+* Counter of measurements - 1 byte
+
+Each disabled profile have the ID setted to `0`. After the 10 blocks, there are a byte set to `0` and 15 bytes set to `0xff`.
+
+Following we have another list of counters of measurements: 10 bytes.
+
+Another block of 118 bytes set to `0xff` is following.
+
+And the last 32 bytes close the extra block: the 1° and 2° bytes are the scale date and the 4° and 5° bytes are the scale time at the moment of the data download. Both are encoded as data and time in measurements.
+
+### Undecoded data
+There are some data that aren't yet decoded in the last block of 512 bytes:
+* The last two bytes of each user information block
+* The last 32 bytes, except the scale date and time
