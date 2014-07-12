@@ -86,3 +86,4 @@ And the last 32 bytes close the extra block: the 1° and 2° bytes are the scale
 There are some data that aren't yet decoded in the last block of 512 bytes:
 * The last two bytes of each user information block
 * The last 32 bytes, except the scale date and time
+These data had always the same values for each download made.
