@@ -83,7 +83,7 @@ Another block of 118 bytes set to `0xff` is following.
 And the last 32 bytes close the extra block: the 1° and 2° bytes are the scale date and the 4° and 5° bytes are the scale time at the moment of the data download. Both are encoded as data and time in measurements.
 
 ### Overwriting
-When all 60 position in the memory are occupied, the scale start to overwrite from the first position
+When all 60 position in the memory are occupied, the scale start to overwrite from the first position, overwriting always the oldest measurement.
 
 ### Undecoded data
 There are some data that aren't yet decoded in the last block of 512 bytes:
