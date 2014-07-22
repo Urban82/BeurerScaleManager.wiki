@@ -74,13 +74,16 @@ The extra block have a first part of 256 bytes with value `0xff`. Just after tha
 * Degree of activity - lower part of the 5° byte (value from `0` to `4`)
 * Counter of measurements - 1 byte
 
-Each disabled profile have the ID setted to `0`. After the 10 blocks, there are a byte set to `0` and 15 bytes set to `0xff`.
+Each disabled profile have the ID set to `0`. After the 10 blocks, there are a byte set to `0` and 15 bytes set to `0xff`.
 
-Following we have another list of counters of measurements: 10 bytes.
+Following we have another list of pointers of measurements of 10 bytes: this value indicates the next value to be written. When there are less then 60 measurements, the value is the same of the counter in the user information block (previous block of 10 bytes for each user). When there are at least 60 measurements, this value indicate the position of the oldest value.
 
 Another block of 118 bytes set to `0xff` is following.
 
 And the last 32 bytes close the extra block: the 1° and 2° bytes are the scale date and the 4° and 5° bytes are the scale time at the moment of the data download. Both are encoded as data and time in measurements.
+
+### Overwriting
+When all 60 position in the memory are occupied, the scale start to overwrite from the first position
 
 ### Undecoded data
 There are some data that aren't yet decoded in the last block of 512 bytes:
