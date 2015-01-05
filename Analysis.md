@@ -78,7 +78,7 @@ Each disabled profile have the ID set to `0`. After the 10 blocks, there are a b
 
 Following we have another list of pointers of measurements of 10 bytes: this value indicates the next value to be written. When there are less then 60 measurements, the value is the same of the counter in the user information block (previous block of 10 bytes for each user). When there are at least 60 measurements, this value indicate the position of the oldest value.
 
-Another block of 118 bytes set to `0xff` is following.
+Another block of 112 bytes set to `0xff` is following.
 
 And the last 32 bytes close the extra block: the 1° and 2° bytes are the scale date and the 4° and 5° bytes are the scale time at the moment of the data download. Both are encoded as data and time in measurements.
 
